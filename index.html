@@ -4,9 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#9B001A">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Temani Rintis">
 <title>Dashboard Temani Rintis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--m:#9B001A;--md:#6E0013;--c:#F6E6E1;--ink:#2A0008;--pink:#F0C9CF;--paper:#FFFBF9;--mut:#7A5A60;--line:#EAD6D2;--ok:#2F8A4F;--warn:#C77700;--bad:#C0263F;--side:250px;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,13 +37,13 @@ a.btn{text-decoration:none}
 .nav-i{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;color:rgba(246,230,225,.85);border:0;background:none;width:100%;text-align:left}
 .nav-i:hover{background:rgba(246,230,225,.1)}
 .nav-i.on{background:var(--c);color:var(--m)}
-.nav-i .ic{width:22px;text-align:center;font-size:17px}
+
 .nav-i .bdg{margin-left:auto;background:var(--c);color:var(--m);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
 .nav-i.on .bdg{background:var(--m);color:var(--c)}
 #side .me{margin-top:auto;padding:12px;border-radius:16px;background:rgba(0,0,0,.15);font-size:13px}
 #side .me b{display:block;font-size:14px}
 #side .me .row{display:flex;gap:6px;margin-top:10px}
-#side .me button{flex:1;border:0;border-radius:10px;padding:7px;font-size:12px;font-weight:800;cursor:pointer;background:rgba(246,230,225,.15);color:var(--c)}
+#side .me button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:10px;padding:7px;font-size:12px;font-weight:800;cursor:pointer;background:rgba(246,230,225,.15);color:var(--c)}
 #main{margin-left:var(--side);flex:1;padding:26px 30px 90px;min-width:0}
 #topm{display:none}
 #scrim{display:none}
@@ -56,7 +65,18 @@ a.btn{text-decoration:none}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kpi{background:var(--paper);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
 .kpi .l{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.kpi .v{font-family:Anton,sans-serif;font-size:28px;margin-top:6px;letter-spacing:.01em;color:var(--ink)}
+.kpi .v{font-family:'Plus Jakarta Sans',Montserrat,sans-serif;font-weight:800;font-size:27px;margin-top:8px;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.kpi .v .cur{font-size:.5em;font-weight:700;letter-spacing:0;opacity:.55;transform:translateY(-.55em)}
+.kpi .v.up{color:var(--ok)}.kpi .v.down{color:var(--bad)}
+.kpi .l{display:flex;align-items:center;gap:8px}
+.kpi .ki{width:30px;height:30px;font-size:16px;border-radius:10px;background:var(--c);color:var(--m);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.kpi.hero .ki{background:rgba(246,230,225,.16);color:var(--c)}
+.ico{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;flex:none}
+.nav-i .ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:rgba(246,230,225,.1)}
+.nav-i.on .ic{background:var(--m);color:var(--c)}
+.nav-i .ic .ico{width:18px;height:18px}
+.n,td.n,.money,.chip,.kc .row,.list-i .r,.bigmoney{font-family:'Plus Jakarta Sans',Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+td.n b,.list-i .r b{font-weight:800;letter-spacing:-.01em}
 .kpi .s{font-size:12px;font-weight:700;color:var(--mut);margin-top:2px}
 .kpi.hero{background:var(--m);color:var(--c)}
 .kpi.hero .l,.kpi.hero .s{color:rgba(246,230,225,.8)}.kpi.hero .v{color:var(--c)}
@@ -149,7 +169,7 @@ svg text{font-family:Montserrat,sans-serif}
   body.nav-open #scrim{display:block;position:fixed;inset:0;background:rgba(42,0,8,.4);z-index:39}
   #main{margin-left:0;padding:0 16px 90px}
   #topm{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;background:var(--c);padding:12px 0;margin-bottom:6px}
-  #topm button{border:0;background:var(--m);color:var(--c);width:42px;height:42px;border-radius:14px;font-size:20px;cursor:pointer}
+  #topm button{border:0;background:var(--m);color:var(--c);width:42px;height:42px;border-radius:14px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ph h1{font-size:25px}
   .kv{grid-template-columns:1fr}
@@ -170,13 +190,14 @@ svg text{font-family:Montserrat,sans-serif}
       <button class="btn b-m" id="lgBtn" style="justify-content:center;padding:14px">Masuk &rarr;</button>
       <div id="lgErr" style="color:var(--bad);font-weight:700;font-size:13px"></div>
       <button class="btn b-g b-s" id="lgChangeApi" style="justify-self:start">Ganti URL API</button>
+      <button class="btn b-g b-s hide" data-a="install" id="lgInstall" style="justify-self:start"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v6M9.6 11.2 12 13.6l2.4-2.4M10.5 18h3"/></svg> Pasang sebagai aplikasi</button>
     </div>
   </div>
 </div>
 <div id="app" class="hide">
   <aside id="side"><div class="brand" id="sideLogo"></div><nav id="nav"></nav><div class="me" id="meBox"></div></aside>
   <div id="scrim"></div>
-  <main id="main"><div id="topm"><div id="topLogo"></div><button id="menuBtn" aria-label="Menu">&#9776;</button></div><div id="view"></div></main>
+  <main id="main"><div id="topm"><div id="topLogo"></div><button id="menuBtn" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div><div id="view"></div></main>
 </div>
 <div id="modal"><div class="mb" id="mbox"></div></div>
 <div id="toast"></div>
@@ -189,12 +210,43 @@ var DEFAULT_API = ''; // opsional: tempel URL /exec di sini supaya tim tidak per
 var LOGO_D = 'M15 545C12 545 10 544 10 544C10 543 4 537 2 537C1 537 0 527 0 439C1 375 1 355 2 354C3 354 3 343 2 343C1 343 1 339 1 334C1 327 1 325 2 325C4 325 4 324 4 321C4 315 7 298 9 292C11 288 13 285 16 282C19 279 21 276 21 276C21 274 30 273 83 273C120 273 131 273 131 274C131 275 134 277 138 278C167 288 188 309 195 335C197 342 197 345 197 357C196 369 196 371 193 380C191 384 185 398 179 409C170 427 169 430 169 435C169 443 172 451 180 469C191 493 192 496 192 508C193 520 191 525 186 531C183 535 170 542 166 542C164 542 163 543 162 544C162 545 160 545 152 545C145 545 143 545 143 544C143 543 142 542 142 542C139 542 132 535 129 531C125 524 121 514 116 493C106 459 102 452 89 451C81 450 81 449 83 474C85 501 84 515 81 523C78 530 73 537 67 539C64 541 63 542 63 544L63 546L42 546C30 546 18 545 15 545ZM276 545C269 545 266 545 266 544C266 543 264 542 262 541C260 540 257 538 254 535C246 527 246 530 246 452C246 382 247 352 250 316C252 288 253 282 255 280C256 278 257 276 257 275C257 273 257 273 286 273C314 273 315 273 315 275C315 276 316 277 317 277C319 277 325 283 327 288C328 291 329 296 329 308C330 317 331 338 332 356C333 378 333 404 333 447C333 501 333 508 332 514C328 528 323 535 312 540C307 542 303 543 302 543C300 543 299 544 299 544C299 546 300 546 276 545ZM394 544C394 543 393 542 393 542C393 542 391 539 390 537L388 532L388 485C389 459 390 406 391 366C393 285 393 287 400 280L403 276L416 276C426 276 428 276 428 274C428 273 430 273 436 273C443 273 445 273 445 274C445 276 446 276 451 276C454 276 457 277 459 277C464 280 470 288 478 303C487 320 525 380 530 386L533 390L533 338C533 299 533 286 534 284C535 283 538 280 540 279C545 277 546 276 574 276C605 276 609 276 614 280C621 286 624 302 624 322C623 328 623 351 622 374C620 457 616 526 612 534C609 541 609 541 585 541C560 540 553 539 539 532C533 529 529 526 522 520C512 509 506 500 491 470C477 440 475 438 472 433L470 430L468 477C466 521 466 525 464 530C463 533 461 537 459 538C458 539 457 541 457 543C457 545 456 545 449 545C445 546 431 546 418 546C397 546 395 546 394 544ZM774 545C774 544 772 544 770 544C764 544 751 540 747 537C745 535 742 532 741 529C739 525 739 524 739 501C739 488 740 464 741 448C743 409 744 357 742 354L741 351L709 351C674 350 673 350 665 344C659 340 659 339 659 310C659 285 659 283 661 280C662 278 663 276 663 275C663 273 664 273 687 273C700 273 714 273 718 273C722 273 758 273 798 273C838 273 873 273 875 274C877 274 878 275 878 276C878 277 879 280 880 282C882 286 882 289 882 312C882 339 882 340 875 345C868 351 866 351 841 351L817 351L817 441C817 523 816 531 815 534C813 538 810 542 808 542C807 542 807 543 807 543C807 544 804 545 797 545C783 546 774 546 774 545ZM949 545C943 545 941 545 941 543C941 543 940 542 939 542C934 542 924 533 922 527C921 524 920 523 918 523C916 523 916 523 916 514C916 508 916 506 918 505C919 505 920 493 918 493C917 493 917 467 919 444C919 437 919 434 918 434C916 434 917 407 918 405C919 404 920 397 920 375C921 345 922 329 925 301C926 286 927 282 928 279C930 278 931 276 932 276C932 276 933 275 933 275C933 274 938 273 955 273C979 273 990 274 990 275C990 276 992 278 994 280C1000 285 1002 290 1003 300C1003 304 1004 326 1005 349C1008 403 1008 502 1006 513C1003 527 995 537 984 541C981 541 979 543 979 543C979 545 970 546 962 546C960 546 954 545 949 545ZM1140 545C1140 544 1138 543 1133 543C1105 540 1085 536 1073 530C1064 526 1059 523 1056 517C1053 513 1053 512 1053 505C1053 491 1060 475 1070 465C1078 458 1085 455 1094 455C1104 455 1107 456 1125 463C1154 474 1167 474 1175 464C1178 460 1179 451 1177 446C1173 436 1163 430 1134 418C1102 405 1091 399 1079 387C1065 371 1059 351 1063 328C1071 292 1103 276 1172 276C1210 276 1231 280 1242 290C1247 296 1249 299 1249 308C1249 325 1240 342 1228 348C1220 351 1210 351 1195 347C1179 343 1173 342 1169 345C1165 347 1162 353 1162 357C1164 363 1170 367 1204 385C1221 395 1232 402 1243 412C1253 422 1260 432 1264 441C1265 444 1267 447 1268 447C1269 447 1271 458 1270 476C1270 489 1270 495 1269 495C1269 495 1268 496 1268 498C1268 499 1268 500 1267 500C1267 500 1265 502 1264 505C1263 509 1259 513 1254 519C1247 525 1244 528 1236 531C1228 535 1213 540 1203 541C1200 542 1199 543 1199 544C1198 546 1197 546 1192 546C1188 546 1185 546 1185 545C1185 545 1179 545 1173 545C1162 545 1160 545 1160 544C1160 543 1160 543 1159 544C1159 545 1155 545 1149 546C1141 546 1140 546 1140 545ZM106 379C111 376 114 372 114 365C114 361 114 360 111 357C106 352 100 351 94 351C87 352 85 354 84 362C83 370 84 377 87 379C90 382 101 382 106 379ZM286 231C259 230 240 229 235 227C234 227 233 226 233 225C233 225 232 222 230 219C225 211 224 205 224 167C224 149 224 120 225 103C226 60 228 18 229 15C229 12 236 4 239 3C241 3 242 2 242 2C242 1 359 1 364 2C366 3 367 4 367 5C367 5 368 7 369 9C371 12 371 13 371 27C370 45 369 51 362 57C355 64 345 67 326 67L314 67L314 75C314 87 314 87 331 87L345 87L348 90C355 97 355 98 355 116C355 140 355 141 331 143C322 144 314 145 313 145C313 146 312 148 312 150C312 155 317 157 343 159C365 162 373 164 377 170C379 173 380 174 380 194C380 213 379 216 378 219C377 221 376 223 376 225C376 226 375 227 373 228C372 228 368 229 364 230C356 232 327 232 286 231ZM434 231C432 231 429 230 426 229L420 227L419 222C418 213 419 84 420 62C421 37 423 18 425 12C426 9 427 5 427 4L427 1L457 1C473 1 490 1 495 0C500 0 503 0 503 1C503 2 505 2 506 2C508 2 510 2 510 3C510 4 511 4 512 4C514 4 522 13 525 21C527 24 530 34 533 42C541 64 547 75 551 74C552 73 561 60 571 43C585 21 591 12 595 9L600 4L625 4C647 4 650 4 650 2C650 1 652 1 658 1C666 1 667 1 667 3C667 4 668 5 669 6C674 10 680 25 682 44C686 69 686 82 686 146C687 213 686 213 681 220C680 222 679 225 679 225C679 226 676 228 672 229C666 231 662 231 651 231C643 231 635 230 632 230C628 229 624 228 622 228C619 228 618 228 618 226C618 226 617 224 615 222C607 214 606 207 606 175C606 160 606 149 605 147L604 144L601 148C600 149 598 154 596 159C595 164 593 171 591 176C588 185 584 192 579 194C576 196 572 196 548 196C518 196 516 196 511 189C510 187 506 182 504 178C500 169 497 166 496 167C496 167 495 178 493 191C491 221 490 224 482 228C479 229 474 230 470 231C462 232 437 232 434 231ZM956 230C951 228 951 227 951 223C950 216 950 141 951 110C952 96 952 68 953 48C954 14 954 13 957 9C958 6 959 3 959 2C959 1 963 1 986 1C1009 1 1012 1 1012 3C1012 4 1014 6 1016 9C1019 12 1022 17 1024 21C1033 38 1071 97 1072 97C1073 97 1073 77 1073 53L1073 9L1076 6C1078 4 1079 3 1079 2C1079 -0 1119 -0 1134 2C1140 3 1142 4 1146 11C1149 18 1150 25 1150 42C1149 52 1149 79 1148 102C1147 160 1144 209 1141 222L1140 227L1113 227C1087 227 1086 227 1086 225C1086 224 1084 222 1079 220C1062 212 1055 202 1036 165C1024 139 1020 133 1019 134C1019 135 1018 152 1018 174C1016 206 1016 213 1015 217C1014 219 1013 223 1012 224C1012 226 1011 227 1004 229C998 231 994 231 979 232C963 232 961 232 956 230ZM83 228C76 228 76 228 76 225C76 224 75 222 74 220C69 213 69 206 73 138C74 109 74 71 73 67L73 65L46 65C17 65 13 64 8 59C7 58 5 57 3 57L1 57L1 32C1 7 2 7 4 5C5 5 6 3 6 2C6 0 8 0 96 0C145 0 186 0 188 1C189 1 190 2 190 4C191 6 192 7 193 7C195 7 195 7 195 21C194 28 194 39 194 45C194 52 194 55 193 55C192 55 191 56 190 57C190 58 187 60 184 62L180 65L158 65L137 65L137 141C137 204 137 217 135 220C135 223 134 225 134 226C134 227 133 228 131 228C128 229 97 229 83 228ZM751 228C743 227 738 226 738 224C738 224 737 222 735 221C730 218 723 211 722 207C721 205 720 200 720 196C720 191 722 185 733 149C746 111 751 96 764 62C767 55 771 43 774 36C778 20 782 12 786 9C788 7 790 6 790 6C791 6 791 5 791 3L791 -0L804 0C811 1 823 1 831 1C845 1 846 1 846 3C846 4 847 5 847 5C850 5 857 11 860 16C862 19 864 25 865 30C867 34 874 57 881 81C888 105 898 136 902 150C913 181 915 190 916 203C916 214 915 218 912 221C911 222 910 223 910 224C910 227 909 227 903 227C899 228 885 228 874 227C853 227 852 227 852 225C852 224 851 221 849 219C843 212 839 199 836 181C834 170 833 169 820 169C814 169 808 169 807 170C805 171 801 178 796 189C791 202 784 214 780 219C778 222 776 224 776 225C776 226 775 227 772 227C767 228 754 229 751 228ZM1212 228C1211 228 1208 228 1206 228C1202 227 1201 227 1201 225C1201 224 1200 221 1199 219C1194 211 1194 212 1194 142C1195 105 1195 68 1196 58C1197 33 1200 8 1201 4C1203 0 1204 0 1227 0C1248 -0 1257 1 1257 2C1257 3 1258 5 1259 6C1264 10 1265 13 1266 36C1267 48 1267 58 1267 59C1267 60 1268 61 1268 61C1270 61 1270 70 1270 134C1270 195 1270 207 1269 207C1268 207 1266 210 1264 214C1262 217 1260 221 1258 222C1257 223 1256 224 1256 224C1256 227 1241 229 1227 229C1220 229 1213 229 1212 228ZM826 108C829 103 822 87 819 91C817 92 816 99 816 105L816 110L821 110C824 110 826 109 826 108Z';
 var LS_API = 'tr_dash_api', LS_TOK = 'tr_dash_token';
 
+
+var ICO = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  klien:'<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5h18"/>',
+  produksi:'<rect x="3" y="10" width="18" height="10" rx="2"/><path d="m3.4 10-.6-3.2a1.5 1.5 0 0 1 1.2-1.7l13.6-2.4a1.5 1.5 0 0 1 1.7 1.2l.5 2.6M7.5 5.4 9.6 9M12.5 4.5l2.1 3.7"/>',
+  tugas:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.2 2.8 2.8L16.2 9"/>',
+  keuangan:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M6.5 6V5.2A2.2 2.2 0 0 1 8.7 3H17"/><circle cx="16.2" cy="15" r="1.3"/>',
+  invoice:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  tim:'<circle cx="9" cy="8" r="3.3"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><circle cx="17.2" cy="9" r="2.6"/><path d="M16.4 14.5c2.8.2 4.8 2.1 4.8 5"/>',
+  aset:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.2 7 9.8 4h4.4l1.6 3"/><circle cx="12" cy="13.5" r="3.4"/>',
+  akun:'<rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.6" r="1.3"/>',
+  pengaturan:'<path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  spark:'<path d="M12 3.5 13.7 8l4.5 1.7-4.5 1.7L12 16l-1.7-4.6L5.8 9.7 10.3 8zM18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+  clip:'<rect x="5.5" y="4.5" width="13" height="16.5" rx="2.5"/><path d="M9 3h6v3.2H9zM9 11h6M9 15h4"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  ext:'<path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
+  install:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v6M9.6 11.2 12 13.6l2.4-2.4M10.5 18h3"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  chat:'<path d="M4.5 19.5 5.6 16A7.8 7.8 0 1 1 8.4 18.6z"/>',
+  key:'<circle cx="8" cy="14" r="4"/><path d="m11 11 8.5-8.5M16 6l2.5 2.5M14 8l2 2"/>',
+  out:'<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/>',
+  up:'<path d="M4 17 10 11l4 4 6-7M15 8h5v5"/>',
+  down:'<path d="M4 7l6 6 4-4 6 7M15 16h5v-5"/>',
+  doc:'<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/>',
+  print:'<path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'
+};
+function ic(name, size){ return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + '>' + (ICO[name] || '') + '</svg>'; }
+function mv(n){ n = Math.round(num(n)); return '<span class="cur">' + (n < 0 ? '&minus;Rp' : 'Rp') + '</span><span>' + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '</span>'; }
+
 /* ============ STATE ============ */
 var S = { me:null, d:{}, set:{}, tahap:[], view:'beranda', sub:null, tab:{}, period:'', today:'', filt:{} };
 var MENU = [
-  ['beranda','Beranda','\uD83C\uDFE0'], ['klien','Klien & Insight','\uD83E\uDD1D'], ['produksi','Produksi Konten','\uD83C\uDFAC'], ['tugas','Tugas Saya','\u2705'],
-  ['keuangan','Keuangan','\uD83D\uDCB0'], ['invoice','Invoice','\uD83E\uDDFE'], ['tim','Tim & Gaji','\uD83D\uDC65'], ['aset','Aset & Alat','\uD83C\uDFA5'],
-  ['akun','Akun & Akses','\uD83D\uDD10'], ['pengaturan','Pengaturan','\u2699\uFE0F']
+  ['beranda','Beranda','home'], ['klien','Klien & Insight','klien'], ['produksi','Produksi Konten','produksi'], ['tugas','Tugas Saya','tugas'],
+  ['keuangan','Keuangan','keuangan'], ['invoice','Invoice','invoice'], ['tim','Tim & Gaji','tim'], ['aset','Aset & Alat','aset'],
+  ['akun','Akun & Akses','akun'], ['pengaturan','Pengaturan','pengaturan']
 ];
 var KAT_MASUK = ['Pembayaran Klien','Modal','Pendapatan Lain'];
 var KAT_KELUAR = ['Gaji Tim','Fee Freelance (VO/Talent/Videografer)','Iklan Temani Rintis','Iklan Klien (titipan)','Alat & Aset','Software & Langganan','Transport & Konsumsi','Operasional','Prive Owner','Lainnya'];
@@ -296,9 +348,9 @@ function renderShell(){
   var late = myTasks().filter(function(k){ return k.tahap !== 'Tayang' && k.deadline && k.deadline < S.today; }).length;
   $('nav').innerHTML = MENU.filter(function(m){ return can(m[0]); }).map(function(m){
     var b = (m[0] === 'tugas' && late) ? '<span class="bdg">' + late + '</span>' : '';
-    return '<button class="nav-i' + (S.view === m[0] ? ' on' : '') + '" data-a="go" data-v="' + m[0] + '"><span class="ic">' + m[2] + '</span>' + m[1] + b + '</button>';
+    return '<button class="nav-i' + (S.view === m[0] ? ' on' : '') + '" data-a="go" data-v="' + m[0] + '"><span class="ic">' + ic(m[2]) + '</span>' + m[1] + b + '</button>';
   }).join('');
-  $('meBox').innerHTML = '<b>' + esc(S.me.nama) + '</b>' + esc(S.me.owner ? 'Owner' : (byId('Tim', S.me.tim_id) || {}).peran || 'Anggota') + '<div class="row"><button data-a="pw">Ganti password</button><button data-a="logout">Keluar</button></div>';
+  $('meBox').innerHTML = '<b>' + esc(S.me.nama) + '</b>' + esc(S.me.owner ? 'Owner' : (byId('Tim', S.me.tim_id) || {}).peran || 'Anggota') + '<div class="row"><button data-a="pw">' + ic('key') + ' Password</button><button data-a="logout">' + ic('out') + ' Keluar</button></div>' + (isStandalone() ? '' : '<div class="row"><button data-a="install">' + ic('install') + ' Pasang aplikasi</button></div>');
 }
 function render(){
   document.body.classList.remove('nav-open');
@@ -368,14 +420,14 @@ VIEWS.beranda = function(){
     var f = flow(S.period), sal = saldo(), piu = piutang();
     var gBelum = arr('Gaji').filter(function(g){ return g.periode === ymOf(S.today) && g.status !== 'Dibayar'; });
     h += '<div class="grid g4" style="margin-bottom:14px">' +
-      '<div class="kpi hero"><div class="l">Saldo kas</div><div class="v">' + rp(sal) + '</div><div class="s">Semua akun &amp; metode</div></div>' +
-      '<div class="kpi"><div class="l">Masuk ' + BLN[+S.today.slice(5,7)-1] + '</div><div class="v up">' + rp(flow(ymOf(S.today)).masuk) + '</div><div class="s">Laba bersih ' + rp(flowOps(ymOf(S.today)).laba) + '</div></div>' +
-      '<div class="kpi"><div class="l">Keluar ' + BLN[+S.today.slice(5,7)-1] + '</div><div class="v down">' + rp(flow(ymOf(S.today)).keluar) + '</div><div class="s">Termasuk gaji &amp; iklan</div></div>' +
-      '<div class="kpi"><div class="l">Piutang invoice</div><div class="v">' + rp(sum(piu, function(i){ return i.total; })) + '</div><div class="s">' + piu.length + ' invoice belum lunas</div></div></div>';
+      '<div class="kpi hero"><div class="l"><span class="ki">' + ic('keuangan') + '</span>Saldo kas</div><div class="v">' + mv(sal) + '</div><div class="s">Semua akun &amp; metode</div></div>' +
+      '<div class="kpi"><div class="l"><span class="ki">' + ic('up') + '</span>Masuk ' + BLN[+S.today.slice(5,7)-1] + '</div><div class="v up">' + mv(flow(ymOf(S.today)).masuk) + '</div><div class="s">Laba bersih ' + rp(flowOps(ymOf(S.today)).laba) + '</div></div>' +
+      '<div class="kpi"><div class="l"><span class="ki">' + ic('down') + '</span>Keluar ' + BLN[+S.today.slice(5,7)-1] + '</div><div class="v down">' + mv(flow(ymOf(S.today)).keluar) + '</div><div class="s">Termasuk gaji &amp; iklan</div></div>' +
+      '<div class="kpi"><div class="l"><span class="ki">' + ic('invoice') + '</span>Piutang invoice</div><div class="v">' + mv(sum(piu, function(i){ return i.total; })) + '</div><div class="s">' + piu.length + ' invoice belum lunas</div></div></div>';
     h += '<div class="grid g3" style="margin-bottom:14px">' +
-      '<div class="kpi"><div class="l">Revenue bulanan (kontrak aktif)</div><div class="v">' + rp(mrr()) + '</div><div class="s">' + klienAktif().length + ' klien aktif</div></div>' +
-      '<div class="kpi"><div class="l">Gaji tim / bulan</div><div class="v">' + rp(gajiTotal()) + '</div><div class="s">' + (gBelum.length ? gBelum.length + ' belum dibayar bulan ini' : 'Bulan ini beres') + '</div></div>' +
-      '<div class="kpi"><div class="l">Laba operasional bulan ini</div><div class="v ' + (flowOps(ymOf(S.today)).laba >= 0 ? 'up' : 'down') + '">' + rp(flowOps(ymOf(S.today)).laba) + '</div><div class="s">Pemasukan klien &minus; biaya</div></div></div>';
+      '<div class="kpi"><div class="l"><span class="ki">' + ic('klien') + '</span>Revenue bulanan (kontrak aktif)</div><div class="v">' + mv(mrr()) + '</div><div class="s">' + klienAktif().length + ' klien aktif</div></div>' +
+      '<div class="kpi"><div class="l"><span class="ki">' + ic('tim') + '</span>Gaji tim / bulan</div><div class="v">' + mv(gajiTotal()) + '</div><div class="s">' + (gBelum.length ? gBelum.length + ' belum dibayar bulan ini' : 'Bulan ini beres') + '</div></div>' +
+      '<div class="kpi"><div class="l"><span class="ki">' + ic('spark') + '</span>Laba operasional bulan ini</div><div class="v ' + (flowOps(ymOf(S.today)).laba >= 0 ? 'up' : 'down') + '">' + mv(flowOps(ymOf(S.today)).laba) + '</div><div class="s">Pemasukan klien &minus; biaya</div></div></div>';
     var months = []; for (var i = 5; i >= 0; i--) months.push(addMonths(ymOf(S.today), -i));
     h += '<div class="card" style="margin-bottom:14px"><h3>Arus kas 6 bulan terakhir</h3>' + barChart(months) + '</div>';
   }
@@ -409,7 +461,7 @@ VIEWS.klien = function(){
   if (S.sub) return klienDetail(byId('Klien', S.sub));
   var st = S.filt.kst || 'Aktif';
   var list = arr('Klien').filter(function(k){ return st === 'Semua' || k.status === st; });
-  var h = head('Klien &amp; Insight', klienAktif().length + ' klien aktif &middot; revenue kontrak ' + rp(mrr()) + '/bulan', '<button class="btn b-g" data-a="riset">&#128203; Riset masuk</button><button class="btn b-m" data-a="editKlien">+ Klien</button>');
+  var h = head('Klien &amp; Insight', klienAktif().length + ' klien aktif &middot; revenue kontrak ' + rp(mrr()) + '/bulan', '<button class="btn b-g" data-a="riset">' + ic('clip') + ' Riset masuk</button><button class="btn b-m" data-a="editKlien">+ Klien</button>');
   h += '<div class="tabs">' + ['Aktif','Prospek','Jeda','Selesai','Semua'].map(function(s){ return '<button class="tab' + (st === s ? ' on' : '') + '" data-a="kst" data-v="' + s + '">' + s + ' (' + (s === 'Semua' ? arr('Klien').length : arr('Klien').filter(function(k){ return k.status === s; }).length) + ')</button>'; }).join('') + '</div>';
   if (!list.length) return h + '<div class="card empty">Belum ada klien di status ini. Tekan &ldquo;+ Klien&rdquo;.</div>';
   h += '<div class="grid g3">' + list.map(function(k){
@@ -449,7 +501,7 @@ function klienDetail(k){
     var inv = arr('Invoice').filter(function(x){ return x.klien_id === k.id; });
     var kas = kasLive().filter(function(x){ return x.klien_id === k.id; });
     var inc = sum(kas.filter(function(x){ return x.jenis === 'Masuk'; }), function(x){ return x.jumlah; }), out = sum(kas.filter(function(x){ return x.jenis === 'Keluar'; }), function(x){ return x.jumlah; });
-    h += '<div class="grid g3" style="margin-bottom:14px"><div class="kpi"><div class="l">Sudah dibayar</div><div class="v up">' + rp(inc) + '</div></div><div class="kpi"><div class="l">Biaya langsung</div><div class="v down">' + rp(out) + '</div><div class="s">Fee VO/talent, iklan titipan, dll.</div></div><div class="kpi hero"><div class="l">Margin klien</div><div class="v">' + rp(inc - out) + '</div><div class="s">' + (inc ? Math.round((inc-out)/inc*100) + '% dari pemasukan' : '-') + '</div></div></div>';
+    h += '<div class="grid g3" style="margin-bottom:14px"><div class="kpi"><div class="l">Sudah dibayar</div><div class="v up">' + mv(inc) + '</div></div><div class="kpi"><div class="l">Biaya langsung</div><div class="v down">' + mv(out) + '</div><div class="s">Fee VO/talent, iklan titipan, dll.</div></div><div class="kpi hero"><div class="l">Margin klien</div><div class="v">' + mv(inc - out) + '</div><div class="s">' + (inc ? Math.round((inc-out)/inc*100) + '% dari pemasukan' : '-') + '</div></div></div>';
     h += '<div class="card"><h3>Invoice</h3>' + invTable(inv) + '</div>';
   } else if (t === 'riset') {
     h += '<div class="card"><h3>Jawaban form Riset Klien<button class="btn b-g b-s" data-a="riset" data-k="' + k.id + '">Hubungkan riset</button></h3><div id="risetBox">' + (k.riset_id ? '<div class="empty">Memuat jawaban riset...</div>' : '<div class="empty">Belum terhubung. Tekan &ldquo;Hubungkan riset&rdquo; lalu pilih jawaban klien ini.</div>') + '</div></div>';
@@ -469,7 +521,7 @@ function loadRiset(cb){
 /* ---------- PRODUKSI ---------- */
 function kontenTable(list){
   if (!list.length) return '<div class="empty">Belum ada konten.</div>';
-  return '<div class="tw"><table><tr><th>Konten</th><th>Klien</th><th>Tahap</th><th>PIC</th><th>Deadline</th><th>Posting</th><th></th></tr>' + list.map(function(k){ var late = k.tahap !== 'Tayang' && k.deadline && k.deadline < S.today; return '<tr><td><b>' + esc(k.judul || '-') + '</b><br><span class="chip">' + esc(k.jenis) + '</span></td><td>' + esc(klienNama(k.klien_id)) + '</td><td><span class="chip ' + (k.tahap === 'Tayang' ? 'ok' : k.tahap === 'Review' ? 'warn' : '') + '">' + esc(k.tahap) + '</span></td><td>' + esc(timNama(k.pic)) + '</td><td class="' + (late ? 'late' : '') + '">' + fdate(k.deadline) + '</td><td>' + fdate(k.tanggal_posting) + '</td><td><button class="btn b-g b-s" data-a="editKonten" data-id="' + k.id + '">Buka</button>' + (k.link_hasil ? ' <a class="btn b-g b-s" target="_blank" href="' + esc(k.link_hasil) + '">&#8599;</a>' : '') + '</td></tr>'; }).join('') + '</table></div>';
+  return '<div class="tw"><table><tr><th>Konten</th><th>Klien</th><th>Tahap</th><th>PIC</th><th>Deadline</th><th>Posting</th><th></th></tr>' + list.map(function(k){ var late = k.tahap !== 'Tayang' && k.deadline && k.deadline < S.today; return '<tr><td><b>' + esc(k.judul || '-') + '</b><br><span class="chip">' + esc(k.jenis) + '</span></td><td>' + esc(klienNama(k.klien_id)) + '</td><td><span class="chip ' + (k.tahap === 'Tayang' ? 'ok' : k.tahap === 'Review' ? 'warn' : '') + '">' + esc(k.tahap) + '</span></td><td>' + esc(timNama(k.pic)) + '</td><td class="' + (late ? 'late' : '') + '">' + fdate(k.deadline) + '</td><td>' + fdate(k.tanggal_posting) + '</td><td><button class="btn b-g b-s" data-a="editKonten" data-id="' + k.id + '">Buka</button>' + (k.link_hasil ? ' <a class="btn b-g b-s" target="_blank" href="' + esc(k.link_hasil) + '">' + ic('ext') + '</a>' : '') + '</td></tr>'; }).join('') + '</table></div>';
 }
 function kontenFiltered(){
   var fk = S.filt.pk || '', fp = S.filt.pp || '';
@@ -477,13 +529,13 @@ function kontenFiltered(){
 }
 function taskCard(k, moveable){
   var late = k.tahap !== 'Tayang' && k.deadline && k.deadline < S.today, ti = S.tahap.indexOf(k.tahap);
-  return '<div class="tk j-' + String(k.jenis).replace(/\s/g,'-') + '" data-a="editKonten" data-id="' + k.id + '"><span class="chip">' + esc(k.jenis) + '</span><div class="tt">' + esc(k.judul || '-') + '</div><div style="font-size:12px;font-weight:700;color:var(--mut)">' + esc(klienNama(k.klien_id)) + '</div><div class="ft"><span class="' + (late ? 'late' : '') + '">&#9201; ' + fdate(k.deadline) + '</span><span>' + esc(timNama(k.pic).split(' ')[0]) + '</span>' +
+  return '<div class="tk j-' + String(k.jenis).replace(/\s/g,'-') + '" data-a="editKonten" data-id="' + k.id + '"><span class="chip">' + esc(k.jenis) + '</span><div class="tt">' + esc(k.judul || '-') + '</div><div style="font-size:12px;font-weight:700;color:var(--mut)">' + esc(klienNama(k.klien_id)) + '</div><div class="ft"><span class="' + (late ? 'late' : '') + '">' + ic('clock') + ' ' + fdate(k.deadline) + '</span><span>' + esc(timNama(k.pic).split(' ')[0]) + '</span>' +
     (moveable ? '<span class="mv"><button data-a="mv" data-id="' + k.id + '" data-v="-1"' + (ti <= 0 ? ' disabled' : '') + '>&lsaquo;</button><button data-a="mv" data-id="' + k.id + '" data-v="1"' + (ti >= S.tahap.length-1 ? ' disabled' : '') + '>&rsaquo;</button></span>' : '') + '</div></div>';
 }
 VIEWS.produksi = function(){
   var list = kontenFiltered(), t = curTab('pv', 'kanban');
   var done = list.filter(function(k){ return k.tahap === 'Tayang'; }).length;
-  var h = head('Produksi Konten', list.length + ' konten &middot; ' + done + ' tayang &middot; ' + list.filter(function(k){ return k.tahap !== 'Tayang' && k.deadline && k.deadline < S.today; }).length + ' telat', periodPicker() + '<button class="btn b-g" data-a="genKonten">&#10024; Buat 4 konten/klien</button><button class="btn b-m" data-a="editKonten">+ Konten</button>');
+  var h = head('Produksi Konten', list.length + ' konten &middot; ' + done + ' tayang &middot; ' + list.filter(function(k){ return k.tahap !== 'Tayang' && k.deadline && k.deadline < S.today; }).length + ' telat', periodPicker() + '<button class="btn b-g" data-a="genKonten">' + ic('spark') + ' Buat 4 konten/klien</button><button class="btn b-m" data-a="editKonten">+ Konten</button>');
   h += '<div class="acts" style="margin-bottom:12px"><select class="btn b-g" data-a="fsel" data-k="pk">' + opt(arr('Klien').map(function(k){ return [k.id, k.nama]; }), S.filt.pk, 'Semua klien') + '</select><select class="btn b-g" data-a="fsel" data-k="pp">' + opt(arr('Tim').map(function(x){ return [x.id, x.nama]; }), S.filt.pp, 'Semua PIC') + '</select></div>';
   h += tabs('pv', [['kanban','Kanban'],['tabel','Tabel'],['kal','Kalender'],['beban','Beban tim']]);
   if (!list.length) return h + '<div class="card empty">Belum ada konten di ' + ymLabel(S.period) + '. Tekan &ldquo;Buat 4 konten/klien&rdquo; untuk membuat plan otomatis (1 video, 2 carousel desain, 1 carousel foto) untuk semua klien aktif.</div>';
@@ -502,10 +554,10 @@ function calendar(list){
   for (var i = 0; i < start; i++) h += '<div class="dy off"></div>';
   for (var d = 1; d <= days; d++) {
     var ds = S.period + '-' + ('0' + d).slice(-2);
-    var ev = list.filter(function(k){ return k.tanggal_posting === ds; }).map(function(k){ return '<span class="ev p" data-a="editKonten" data-id="' + k.id + '">&#128197; ' + esc(klienNama(k.klien_id)) + ' &middot; ' + esc(k.jenis) + '</span>'; }).join('') + list.filter(function(k){ return k.deadline === ds && k.tahap !== 'Tayang'; }).map(function(k){ return '<span class="ev" data-a="editKonten" data-id="' + k.id + '">&#9201; ' + esc(k.judul || k.jenis) + '</span>'; }).join('');
+    var ev = list.filter(function(k){ return k.tanggal_posting === ds; }).map(function(k){ return '<span class="ev p" data-a="editKonten" data-id="' + k.id + '">' + ic('cal') + ' ' + esc(klienNama(k.klien_id)) + ' &middot; ' + esc(k.jenis) + '</span>'; }).join('') + list.filter(function(k){ return k.deadline === ds && k.tahap !== 'Tayang'; }).map(function(k){ return '<span class="ev" data-a="editKonten" data-id="' + k.id + '">' + ic('clock') + ' ' + esc(k.judul || k.jenis) + '</span>'; }).join('');
     h += '<div class="dy' + (ds === S.today ? ' td' : '') + '"><b>' + d + '</b>' + ev + '</div>';
   }
-  return h + '</div><div style="font-size:12px;font-weight:700;color:var(--mut);margin-top:10px"><span class="chip m">&#128197; Jadwal posting</span> <span class="chip">&#9201; Deadline produksi</span></div>';
+  return h + '</div><div style="font-size:12px;font-weight:700;color:var(--mut);margin-top:10px"><span class="chip m">' + ic('cal') + ' Jadwal posting</span> <span class="chip">' + ic('clock') + ' Deadline produksi</span></div>';
 }
 
 VIEWS.tugas = function(){
@@ -524,7 +576,7 @@ VIEWS.tugas = function(){
 VIEWS.keuangan = function(){
   var t = curTab('kv', 'kas'), f = flow(S.period), fo = flowOps(S.period);
   var h = head('Keuangan', 'Saldo kas saat ini <b>' + rp(saldo()) + '</b>', periodPicker() + '<button class="btn b-m" data-a="editKas">+ Transaksi</button>');
-  h += '<div class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="l">Masuk</div><div class="v up">' + rp(f.masuk) + '</div><div class="s">' + ymLabel(S.period) + '</div></div><div class="kpi"><div class="l">Keluar</div><div class="v down">' + rp(f.keluar) + '</div><div class="s">' + ymLabel(S.period) + '</div></div><div class="kpi"><div class="l">Laba operasional</div><div class="v ' + (fo.laba >= 0 ? 'up' : 'down') + '">' + rp(fo.laba) + '</div><div class="s">Tanpa modal &amp; prive</div></div><div class="kpi hero"><div class="l">Saldo kas</div><div class="v">' + rp(saldo()) + '</div><div class="s">Akumulasi semua bulan</div></div></div>';
+  h += '<div class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="l">Masuk</div><div class="v up">' + mv(f.masuk) + '</div><div class="s">' + ymLabel(S.period) + '</div></div><div class="kpi"><div class="l">Keluar</div><div class="v down">' + mv(f.keluar) + '</div><div class="s">' + ymLabel(S.period) + '</div></div><div class="kpi"><div class="l">Laba operasional</div><div class="v ' + (fo.laba >= 0 ? 'up' : 'down') + '">' + mv(fo.laba) + '</div><div class="s">Tanpa modal &amp; prive</div></div><div class="kpi hero"><div class="l">Saldo kas</div><div class="v">' + mv(saldo()) + '</div><div class="s">Akumulasi semua bulan</div></div></div>';
   h += tabs('kv', [['kas','Buku Kas'],['rekap','Rekap Bulanan'],['kat','Per Kategori'],['klien','Untung-Rugi Klien']]);
   if (t === 'kas') {
     var rows = arr('Kas').filter(function(k){ return ymOf(k.tanggal) === S.period; }).sort(function(a, b){ return a.tanggal < b.tanggal ? 1 : -1; });
@@ -552,7 +604,7 @@ function invTable(list){
 VIEWS.invoice = function(){
   var st = S.filt.ist || 'Belum lunas';
   var list = arr('Invoice').filter(function(i){ return st === 'Semua' || (st === 'Belum lunas' ? (i.status === 'Draft' || i.status === 'Terkirim') : i.status === st); });
-  var h = head('Invoice', 'Piutang ' + rp(sum(piutang(), function(i){ return i.total; })) + ' &middot; lunas bulan ini ' + rp(sum(arr('Invoice').filter(function(i){ return i.status === 'Lunas' && ymOf(i.tanggal_lunas) === ymOf(S.today); }), function(i){ return i.total; })), '<button class="btn b-g" data-a="bulkInv">&#10024; Tagihan bulan ini</button><button class="btn b-m" data-a="editInv">+ Invoice</button>');
+  var h = head('Invoice', 'Piutang ' + rp(sum(piutang(), function(i){ return i.total; })) + ' &middot; lunas bulan ini ' + rp(sum(arr('Invoice').filter(function(i){ return i.status === 'Lunas' && ymOf(i.tanggal_lunas) === ymOf(S.today); }), function(i){ return i.total; })), '<button class="btn b-g" data-a="bulkInv">' + ic('spark') + ' Tagihan bulan ini</button><button class="btn b-m" data-a="editInv">+ Invoice</button>');
   h += '<div class="tabs">' + ['Belum lunas','Lunas','Batal','Semua'].map(function(s){ return '<button class="tab' + (st === s ? ' on' : '') + '" data-a="ist" data-v="' + s + '">' + s + '</button>'; }).join('') + '</div>';
   if (!S.set.no_rekening) h += '<div class="demo">Nomor rekening belum diisi. Isi di Pengaturan supaya tampil di invoice.</div>';
   return h + '<div class="card">' + invTable(list) + '</div>';
@@ -567,7 +619,7 @@ VIEWS.tim = function(){
     h += '<div class="grid g3">' + arr('Tim').map(function(x){ var tasks = arr('Konten').filter(function(k){ return (k.pic === x.id || k.pic_shoot === x.id) && k.periode === ymOf(S.today); }); var akun = arr('Akun').filter(function(a){ return a.tim_id === x.id; })[0]; return '<div class="card"><h3>' + esc(x.nama) + '<span class="chip ' + (isT(x.aktif) ? 'ok' : '') + '">' + (isT(x.aktif) ? 'Aktif' : 'Nonaktif') + '</span></h3><div style="font-size:13px;font-weight:700;color:var(--mut)">' + esc(x.peran) + '</div><dl class="kv" style="margin-top:12px;grid-template-columns:110px 1fr"><dt>Bayaran</dt><dd>' + esc(x.tipe_bayar) + (num(x.gaji_bulanan) ? ' &middot; ' + rp(x.gaji_bulanan) : '') + '</dd><dt>Tugas bulan ini</dt><dd>' + tasks.length + ' konten</dd><dt>Akun login</dt><dd>' + (akun ? esc(akun.email) : (S.me.owner ? '<a href="#" data-a="go" data-v="akun">buat akun</a>' : '-')) + '</dd><dt>WA</dt><dd>' + esc(x.wa || '-') + '</dd></dl><div style="margin-top:12px"><button class="btn b-g b-s" data-a="editTim" data-id="' + x.id + '">Ubah</button></div></div>'; }).join('') + '</div>';
   } else if (t === 'gaji') {
     var g = arr('Gaji').filter(function(x){ return x.periode === S.period; });
-    h += '<div class="card"><h3>Gaji ' + ymLabel(S.period) + '<button class="btn b-m b-s" data-a="genGaji">&#10024; Buat daftar gaji</button></h3>' + (g.length ? g.map(function(x){ return '<div class="list-i"><div><div class="t">' + esc(timNama(x.tim_id)) + '</div><div class="d">' + (x.status === 'Dibayar' ? 'Dibayar ' + fdate(x.tanggal_bayar) : 'Belum dibayar') + '</div></div><div class="r"><b>' + rp(x.jumlah) + '</b><br>' + (x.status === 'Dibayar' ? '<span class="chip ok">Dibayar</span>' : (can('keuangan') ? '<button class="btn b-ok b-s" data-a="payGaji" data-id="' + x.id + '">Bayar</button> ' : '') + '<button class="btn b-g b-s" data-a="editGaji" data-id="' + x.id + '">Ubah</button>') + '</div></div>'; }).join('') + '<div style="text-align:right;font-weight:900;margin-top:12px">Total ' + rp(sum(g, function(x){ return x.jumlah; })) + '</div>' : '<div class="empty">Tekan &ldquo;Buat daftar gaji&rdquo; untuk membuat tagihan gaji bulan ini dari anggota bergaji tetap.</div>') + '</div>';
+    h += '<div class="card"><h3>Gaji ' + ymLabel(S.period) + '<button class="btn b-m b-s" data-a="genGaji">' + ic('spark') + ' Buat daftar gaji</button></h3>' + (g.length ? g.map(function(x){ return '<div class="list-i"><div><div class="t">' + esc(timNama(x.tim_id)) + '</div><div class="d">' + (x.status === 'Dibayar' ? 'Dibayar ' + fdate(x.tanggal_bayar) : 'Belum dibayar') + '</div></div><div class="r"><b>' + rp(x.jumlah) + '</b><br>' + (x.status === 'Dibayar' ? '<span class="chip ok">Dibayar</span>' : (can('keuangan') ? '<button class="btn b-ok b-s" data-a="payGaji" data-id="' + x.id + '">Bayar</button> ' : '') + '<button class="btn b-g b-s" data-a="editGaji" data-id="' + x.id + '">Ubah</button>') + '</div></div>'; }).join('') + '<div style="text-align:right;font-weight:900;margin-top:12px">Total ' + rp(sum(g, function(x){ return x.jumlah; })) + '</div>' : '<div class="empty">Tekan &ldquo;Buat daftar gaji&rdquo; untuk membuat tagihan gaji bulan ini dari anggota bergaji tetap.</div>') + '</div>';
   } else h += rencanaGaji();
   return h;
 };
@@ -585,7 +637,7 @@ function rencanaGaji(){
   var needKlien = Math.ceil(simTotal / (pct/100) / (harga || 1));
   var cls = rasio <= pct && runway >= 3 ? 'ok' : rasio <= pct * 1.3 && runway >= 2 ? 'warn' : 'bad';
   var msg = cls === 'ok' ? 'Aman. Total gaji masih di bawah batas sehat dan kas cukup untuk ' + runway.toFixed(1) + ' bulan.' : cls === 'warn' ? 'Waspada. Gaji mulai mendekati batas, atau kas hanya cukup ' + runway.toFixed(1) + ' bulan. Tambah klien dulu sebelum menaikkan gaji.' : 'Belum aman. Dengan revenue sekarang, total gaji ini terlalu berat (' + rasio.toFixed(0) + '% dari revenue). Butuh sekitar ' + needKlien + ' klien aktif untuk menanggungnya.';
-  var h = '<div class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="l">Revenue kontrak aktif</div><div class="v">' + rp(mrr()) + '</div><div class="s">' + klienAktif().length + ' klien</div></div><div class="kpi"><div class="l">Rata-rata uang masuk klien 3 bln</div><div class="v">' + rp(rev3) + '</div><div class="s">Dari buku kas</div></div><div class="kpi"><div class="l">Biaya non-gaji / bln</div><div class="v">' + rp(cost3) + '</div><div class="s">Rata-rata 3 bulan</div></div><div class="kpi hero"><div class="l">Saldo kas</div><div class="v">' + rp(sal) + '</div><div class="s">Cukup &plusmn;' + (runway >= 99 ? '&infin;' : runway.toFixed(1)) + ' bulan</div></div></div>';
+  var h = '<div class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="l">Revenue kontrak aktif</div><div class="v">' + mv(mrr()) + '</div><div class="s">' + klienAktif().length + ' klien</div></div><div class="kpi"><div class="l">Rata-rata uang masuk klien 3 bln</div><div class="v">' + mv(rev3) + '</div><div class="s">Dari buku kas</div></div><div class="kpi"><div class="l">Biaya non-gaji / bln</div><div class="v">' + mv(cost3) + '</div><div class="s">Rata-rata 3 bulan</div></div><div class="kpi hero"><div class="l">Saldo kas</div><div class="v">' + mv(sal) + '</div><div class="s">Cukup &plusmn;' + (runway >= 99 ? '&infin;' : runway.toFixed(1)) + ' bulan</div></div></div>';
   h += '<div class="grid g2"><div class="card"><h3>Simulasi gaji</h3><div class="f"><label>Batas sehat total gaji: <b>' + pct + '%</b> dari revenue</label><input class="rg" type="range" min="10" max="60" step="5" value="' + pct + '" data-a="pct"></div><div class="fg" style="margin-top:14px">' + tim.map(function(x){ return '<div class="f"><label>' + esc(x.nama) + ' &middot; sekarang ' + rp(x.gaji_bulanan) + '</label><input class="money" data-a="sim" data-id="' + x.id + '" value="' + rp(sim[x.id] != null ? sim[x.id] : x.gaji_bulanan).replace('Rp','') + '"></div>'; }).join('') + '</div></div>';
   h += '<div class="grid"><div class="verdict ' + cls + '">' + msg + '</div><div class="card"><dl class="kv" style="grid-template-columns:1fr auto"><dt>Total gaji simulasi</dt><dd><b>' + rp(simTotal) + '</b></dd><dt>Budget gaji sehat (' + pct + '% &times; ' + rp(base) + ')</dt><dd><b>' + rp(budget) + '</b></dd><dt>Rasio gaji / revenue</dt><dd><b>' + rasio.toFixed(0) + '%</b></dd><dt>Pengeluaran per bulan (gaji + biaya)</dt><dd><b>' + rp(burn) + '</b></dd><dt>Laba setelah gaji</dt><dd><b class="' + (base - burn >= 0 ? 'up' : 'down') + '">' + rp(base - burn) + '</b></dd><dt>Klien aktif dibutuhkan (harga ' + rpk(harga) + ')</dt><dd><b>' + needKlien + ' klien</b></dd></dl></div><div style="font-size:12px;font-weight:700;color:var(--mut);line-height:1.5">Cara baca: naikkan gaji kalau rasio masih di bawah batas sehat dan kas cukup minimal 3 bulan. Simulasi ini tidak mengubah data; ubah gaji asli di tab Anggota.</div></div></div>';
   return h;
@@ -850,6 +902,25 @@ var DEMO = (function(){
   }
   return { handle: handle };
 })();
+
+/* ============ PASANG SEBAGAI APLIKASI (PWA) ============ */
+var INSTALL_EVT = null;
+function isStandalone(){ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); INSTALL_EVT = e; });
+window.addEventListener('appinstalled', function(){ INSTALL_EVT = null; toast('Aplikasi terpasang. Buka dari layar utama.'); });
+if (!isStandalone()) { var lgi = $('lgInstall'); if (lgi) lgi.classList.remove('hide'); }
+A.install = function(){
+  if (INSTALL_EVT) { INSTALL_EVT.prompt(); INSTALL_EVT.userChoice.then(function(){ INSTALL_EVT = null; }); return; }
+  var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = /Instagram|FBAN|FBAV|Line\/|WhatsApp/i.test(ua), mac = /Macintosh/.test(ua) && !ios, safari = /Safari/.test(ua) && !/Chrome|CriOS|Edg/.test(ua);
+  var steps;
+  if (inApp) steps = '<p>Kamu membuka dashboard dari dalam aplikasi lain (WhatsApp/Instagram). Dari situ tidak bisa dipasang.</p><p style="margin-top:10px"><b>Tekan &#8942; atau ikon kompas &rarr; Buka di Safari / Chrome</b>, lalu tekan tombol ini lagi.</p>';
+  else if (ios) steps = '<ol style="padding-left:20px;line-height:1.9"><li>Pastikan dibuka di <b>Safari</b>.</li><li>Tekan tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Gulir, pilih <b>Tambahkan ke Layar Utama</b>.</li><li>Tekan <b>Tambah</b>. Ikon Temani Rintis muncul di layar utama.</li></ol>';
+  else if (mac && safari) steps = '<ol style="padding-left:20px;line-height:1.9"><li>Di menu atas Safari pilih <b>File &rarr; Tambahkan ke Dock</b>.</li><li>Tekan <b>Tambah</b>. Dashboard muncul di Dock dan Launchpad.</li></ol>';
+  else steps = '<ol style="padding-left:20px;line-height:1.9"><li>Buka di <b>Chrome</b> atau <b>Edge</b>.</li><li>Tekan ikon <b>Pasang</b> (layar dengan panah) di ujung kanan kolom alamat, atau menu <b>&#8942; &rarr; Simpan dan bagikan &rarr; Instal halaman sebagai aplikasi</b>.</li><li>Di HP Android: menu <b>&#8942; &rarr; Tambahkan ke layar utama / Instal aplikasi</b>.</li></ol><p style="font-size:13px;color:var(--mut);margin-top:8px">Kalau pilihannya belum muncul, muat ulang halaman sekali lalu coba lagi.</p>';
+  modal('Pasang dashboard sebagai aplikasi', '<div style="font-weight:600;font-size:15px">' + steps + '</div>', '<button class="btn b-m" data-a="close">Mengerti</button>');
+};
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
 
 /* ============ START ============ */
 API = localStorage.getItem(LS_API) || DEFAULT_API;
