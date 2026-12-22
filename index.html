@@ -488,7 +488,7 @@ function klienDetail(k){
   if (!k) { S.sub = null; return VIEWS.klien(); }
   var i = kontrakInfo(k), t = curTab('kd', 'ring');
   var h = '<button class="btn b-g b-s" data-a="back" style="margin-bottom:12px">&larr; Semua klien</button>';
-  h += head(esc(k.nama), esc(k.bidang || '') + (k.ig ? ' &middot; ' + esc(k.ig) : '') + ' &middot; <span class="chip ' + (k.status === 'Aktif' ? 'ok' : '') + '">' + esc(k.status) + '</span>', '<button class="btn b-g" data-a="editKlien" data-id="' + k.id + '">Ubah data</button>' + (k.wa ? '<a class="btn b-g" target="_blank" href="' + waLink(k.wa, 'Halo ' + (k.pic_klien || k.nama) + ', ') + '">WA</a>' : ''));
+  h += head(esc(k.nama), esc(k.bidang || '') + (k.ig ? ' &middot; ' + esc(k.ig) : '') + ' &middot; <span class="chip ' + (k.status === 'Aktif' ? 'ok' : '') + '">' + esc(k.status) + '</span>', '<button class="btn b-g" data-a="mou" data-id="' + k.id + '">' + ic('doc') + ' Draft MOU</button>' + '<button class="btn b-g" data-a="editKlien" data-id="' + k.id + '">Ubah data</button>' + (k.wa ? '<a class="btn b-g" target="_blank" href="' + waLink(k.wa, 'Halo ' + (k.pic_klien || k.nama) + ', ') + '">WA</a>' : ''));
   h += tabs('kd', [['ring','Ringkasan'],['insight','Insight & Meeting'],['perf','Performa Akun'],['konten','Konten'],['uang','Keuangan'],['riset','Riset Klien']]);
   if (t === 'ring') {
     var c = kontenOf(k.id, ymOf(S.today));
@@ -706,7 +706,7 @@ A.resetApi = function(){ localStorage.removeItem(LS_API); localStorage.removeIte
 
 A.editKlien = function(el){
   var k = byId('Klien', el && el.getAttribute('data-id')) || { status:'Aktif', paket: S.set.paket_default || '', harga_bulanan: num(S.set.harga_default || 600000), durasi_bulan: num(S.set.durasi_default || 3), kontrak_mulai: S.today };
-  modal(k.id ? 'Ubah klien' : 'Klien baru', '<div class="grid g2">' + F('Nama usaha', 'nama', k.nama) + F('Bidang usaha', 'bidang', k.bidang, 'text', ' placeholder="Coffee shop, laundry, ..."') + F('PIC klien', 'pic_klien', k.pic_klien) + F('WhatsApp', 'wa', k.wa, 'tel') + F('Instagram', 'ig', k.ig, 'text', ' placeholder="@akun"') + F('Status', 'status', '', 'select', opt(STATUS_KLIEN, k.status)) + F('Paket', 'paket', k.paket) + F('Harga per bulan', 'harga_bulanan', k.harga_bulanan, 'money') + F('Mulai kontrak', 'kontrak_mulai', k.kontrak_mulai, 'date') + F('Durasi (bulan)', 'durasi_bulan', k.durasi_bulan, 'number') + F('Sumber klien', 'sumber', k.sumber, 'text', ' placeholder="Meta Ads, referensi, ..."') + F('Target / goal klien', 'target', k.target) + '</div>' + F('Catatan', 'catatan', k.catatan, 'textarea'), (k.id ? '<button class="btn b-bad" data-a="delRec" data-e="Klien" data-id="' + k.id + '">Arsipkan</button>' : '') + '<button class="btn b-m" id="svK">Simpan</button>');
+  modal(k.id ? 'Ubah klien' : 'Klien baru', '<div class="grid g2">' + F('Nama usaha', 'nama', k.nama) + F('Bidang usaha', 'bidang', k.bidang, 'text', ' placeholder="Coffee shop, laundry, ..."') + F('Nama pemilik / PIC usaha (tampil di invoice & MOU)', 'pic_klien', k.pic_klien) + F('WhatsApp', 'wa', k.wa, 'tel') + F('Instagram', 'ig', k.ig, 'text', ' placeholder="@akun"') + F('Status', 'status', '', 'select', opt(STATUS_KLIEN, k.status)) + F('Paket', 'paket', k.paket) + F('Harga per bulan', 'harga_bulanan', k.harga_bulanan, 'money') + F('Mulai kontrak', 'kontrak_mulai', k.kontrak_mulai, 'date') + F('Durasi (bulan)', 'durasi_bulan', k.durasi_bulan, 'number') + F('Sumber klien', 'sumber', k.sumber, 'text', ' placeholder="Meta Ads, referensi, ..."') + F('Target / goal klien', 'target', k.target) + '</div>' + F('Catatan', 'catatan', k.catatan, 'textarea'), (k.id ? '<button class="btn b-bad" data-a="delRec" data-e="Klien" data-id="' + k.id + '">Arsipkan</button>' : '') + '<button class="btn b-m" id="svK">Simpan</button>');
   $('svK').onclick = function(){ var d = formData(); if (!d.nama) return toast('Nama usaha wajib diisi.'); d.id = k.id; save('Klien', d).then(function(res){ if (!k.id && res.record) { S.view = 'klien'; S.sub = res.record.id; render(); } }); };
 };
 A.delRec = function(el){ var e = el.getAttribute('data-e'), id = el.getAttribute('data-id'); confirmBox('Arsipkan data?', 'Data tidak dihapus permanen, hanya disembunyikan dari dashboard. Masih ada di spreadsheet.', 'Arsipkan', function(){ run('remove', { entity: e, id: id }, 'Diarsipkan').then(function(res){ applyRes(e, res); closeModal(); if (e === 'Klien') S.sub = null; render(); }); }); };
@@ -794,6 +794,118 @@ A.waInv = function(el){
   var msg = 'Halo ' + (k.pic_klien || k.nama) + ', berikut tagihan dari ' + (S.set.nama_agensi || 'Temani Rintis') + ':\n\nNo: ' + i.nomor + '\nTotal: ' + rp(i.total) + '\nJatuh tempo: ' + fdate(i.jatuh_tempo) + (S.set.no_rekening ? '\n\nPembayaran ke ' + S.set.bank + ' ' + S.set.no_rekening + ' a.n. ' + S.set.atas_nama : '') + '\n\nPDF invoice kami lampirkan. Terima kasih!';
   window.open(waLink(k.wa, msg), '_blank');
   if (i.status === 'Draft') call('upsert', { entity:'Invoice', record:{ id:i.id, status:'Terkirim' } }).then(function(res){ applyRes('Invoice', res); render(); });
+};
+function terbilang(n){
+  n = Math.floor(Math.abs(num(n)));
+  var s = ['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+  function t(x){
+    if (x < 12) return s[x];
+    if (x < 20) return t(x - 10) + ' belas';
+    if (x < 100) return t(Math.floor(x / 10)) + ' puluh' + (x % 10 ? ' ' + t(x % 10) : '');
+    if (x < 200) return 'seratus' + (x - 100 ? ' ' + t(x - 100) : '');
+    if (x < 1000) return t(Math.floor(x / 100)) + ' ratus' + (x % 100 ? ' ' + t(x % 100) : '');
+    if (x < 2000) return 'seribu' + (x - 1000 ? ' ' + t(x - 1000) : '');
+    if (x < 1e6) return t(Math.floor(x / 1000)) + ' ribu' + (x % 1000 ? ' ' + t(x % 1000) : '');
+    if (x < 1e9) return t(Math.floor(x / 1e6)) + ' juta' + (x % 1e6 ? ' ' + t(x % 1e6) : '');
+    return t(Math.floor(x / 1e9)) + ' miliar' + (x % 1e9 ? ' ' + t(x % 1e9) : '');
+  }
+  return n ? t(n).replace(/\s+/g, ' ').trim() : 'nol';
+}
+function mouHtml(k){
+  var st = S.set, B = function(v, ph){ return v ? esc(v) : '<span class="bl">[' + ph + ']</span>'; };
+  var own = arr('Tim').filter(function(x){ return /owner/i.test((x.tipe_bayar || '') + ' ' + (x.peran || '')); })[0];
+  var ownNama = own ? own.nama : (S.me && S.me.owner ? S.me.nama : '');
+  var harga = num(k.harga_bulanan), dur = num(k.durasi_bulan) || 3;
+  var mulai = k.kontrak_mulai || '', selesai = '';
+  if (mulai) { var d = new Date(mulai + 'T00:00:00'); d.setMonth(d.getMonth() + dur); d.setDate(d.getDate() - 1); selesai = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var total = harga * dur, ag = st.nama_agensi || 'Temani Rintis';
+  var no = 'MOU/TR/' + S.today.slice(0, 4) + '/' + S.today.slice(5, 7) + '/' + String(k.id || '').slice(-4).toUpperCase();
+  var P = function(n, judul, isi){ return '<h3>Pasal ' + n + '<br>' + judul + '</h3>' + isi; };
+  var OL = function(a){ return '<ol>' + a.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'; };
+  return '<div class="hd">' + logo(130, '#9B001A') + '<div class="hr"><b>NOTA KESEPAHAMAN (MOU)</b><br>Kerja Sama Social Media Management<br>No. ' + esc(no) + '</div></div>' +
+  '<h1>Nota Kesepahaman Kerja Sama<br>' + esc(ag) + ' &amp; ' + B(k.nama, 'Nama usaha') + '</h1>' +
+  '<p>Pada hari ini, ' + B('', 'hari') + ' tanggal ' + B('', 'tanggal penandatanganan') + ', bertempat di ' + B(st.alamat || 'Palu', 'kota') + ', kami yang bertanda tangan di bawah ini:</p>' +
+  '<table class="pt"><tr><td>1.</td><td>Nama</td><td>: ' + B(ownNama, 'Nama pemilik agensi') + '</td></tr><tr><td></td><td>Jabatan</td><td>: Owner ' + esc(ag) + '</td></tr><tr><td></td><td>Alamat</td><td>: ' + B(st.alamat, 'Alamat agensi') + '</td></tr><tr><td></td><td>Kontak</td><td>: ' + B(st.wa_agensi, 'WA agensi') + (st.ig ? ' &middot; ' + esc(st.ig) : '') + '</td></tr></table>' +
+  '<p>Dalam hal ini bertindak untuk dan atas nama ' + esc(ag) + ', selanjutnya disebut <b>PIHAK PERTAMA</b>.</p>' +
+  '<table class="pt"><tr><td>2.</td><td>Nama</td><td>: ' + B(k.pic_klien, 'Nama pemilik / PIC usaha') + '</td></tr><tr><td></td><td>Jabatan</td><td>: ' + B('', 'Pemilik / jabatan') + ' ' + B(k.nama, 'Nama usaha') + '</td></tr><tr><td></td><td>Bidang usaha</td><td>: ' + B(k.bidang, 'Bidang usaha') + '</td></tr><tr><td></td><td>Alamat</td><td>: ' + B('', 'Alamat usaha') + '</td></tr><tr><td></td><td>Kontak</td><td>: ' + B(k.wa, 'WA') + (k.ig ? ' &middot; ' + esc(k.ig) : '') + '</td></tr></table>' +
+  '<p>Dalam hal ini bertindak untuk dan atas nama ' + B(k.nama, 'Nama usaha') + ', selanjutnya disebut <b>PIHAK KEDUA</b>.</p>' +
+  '<p>PIHAK PERTAMA dan PIHAK KEDUA (selanjutnya disebut <b>PARA PIHAK</b>) sepakat untuk mengadakan kerja sama pengelolaan media sosial dan strategi digital marketing dengan ketentuan sebagai berikut:</p>' +
+  P(1, 'Ruang Lingkup Kerja Sama', OL([
+    'PIHAK PERTAMA menyediakan layanan <b>' + B(k.paket, 'Nama paket') + '</b> untuk akun media sosial PIHAK KEDUA, berupa <b>4 (empat) konten per bulan</b>: 1 (satu) video, 2 (dua) carousel desain maksimal 3 slide, dan 1 (satu) carousel foto.',
+    'Layanan meliputi riset audiens, penyusunan content plan, produksi konten (naskah, shooting, talent, voice over, desain, dan editing), posting di akun Instagram PIHAK KEDUA, serta mirroring ke TikTok.',
+    'Sebagai bonus, PIHAK PERTAMA merapikan pengaturan akun PIHAK KEDUA (nama akun, bio, kategori, tautan, serta koneksi Instagram dengan Facebook) di bulan pertama.',
+    'PIHAK PERTAMA menyediakan template frame story yang dapat dipakai admin PIHAK KEDUA tanpa biaya tambahan.',
+    'Konten di luar jumlah pada ayat 1 dapat ditambahkan sebagai <i>add-on</i> dengan biaya yang disepakati terpisah.'])) +
+  P(2, 'Jangka Waktu', OL([
+    'Kerja sama berlaku selama <b>' + dur + ' (' + terbilang(dur) + ') bulan</b>, terhitung sejak ' + (mulai ? '<b>' + fdate(mulai) + '</b> sampai dengan <b>' + fdate(selesai) + '</b>' : B('', 'tanggal mulai') + ' sampai dengan ' + B('', 'tanggal selesai')) + '.',
+    'Jangka waktu minimal 3 (tiga) bulan dipilih karena pertumbuhan akun, dari dikenal sampai menghasilkan pembeli, membutuhkan waktu dan konsistensi.',
+    'Kerja sama dapat diperpanjang atas kesepakatan PARA PIHAK, dibicarakan paling lambat 14 (empat belas) hari sebelum masa kerja sama berakhir.'])) +
+  P(3, 'Biaya dan Pembayaran', OL([
+    'Biaya layanan sebesar <b>' + (harga ? rp(harga) : B('', 'Rp ... ')) + '</b> (' + (harga ? terbilang(harga) + ' rupiah' : B('', 'terbilang')) + ') per bulan, dengan total <b>' + (harga ? rp(total) : B('', 'Rp ...')) + '</b> (' + (harga ? terbilang(total) + ' rupiah' : B('', 'terbilang')) + ') untuk ' + dur + ' bulan.',
+    'Pembayaran dilakukan setiap awal bulan berdasarkan invoice dari PIHAK PERTAMA, paling lambat ' + B('7 (tujuh)', 'jumlah hari') + ' hari setelah invoice diterima.',
+    'Pembayaran ditransfer ke rekening: ' + B('', 'Nama bank, nomor rekening, atas nama') + '.',
+    'Biaya iklan berbayar (Meta Ads) <b>tidak termasuk</b> dalam biaya layanan dan dibayarkan langsung oleh PIHAK KEDUA kepada Meta, apabila PIHAK KEDUA memutuskan untuk beriklan.',
+    'Apabila pembayaran terlambat lebih dari 14 (empat belas) hari, PIHAK PERTAMA berhak menunda produksi konten bulan berjalan sampai pembayaran diterima.'])) +
+  P(4, 'Hak dan Kewajiban PIHAK PERTAMA', '<p class="sb">Kewajiban PIHAK PERTAMA:</p>' + OL([
+    'Menyusun content plan bulanan dan mempresentasikannya kepada PIHAK KEDUA sebelum produksi.',
+    'Memproduksi dan memposting konten sesuai jumlah, kualitas, dan jadwal yang telah disetujui.',
+    'Mengirim preview konten di grup bersama PIHAK KEDUA sebelum diposting.',
+    'Memberikan report bulanan berisi performa akun, evaluasi, dan insight, disertai meeting evaluasi di akhir bulan.',
+    'Membekali admin PIHAK KEDUA dengan pengetahuan dasar pengelolaan akun, termasuk penggunaan story dan fitur interaktif Instagram.',
+    'Menjaga kerahasiaan data dan informasi usaha PIHAK KEDUA.']) + '<p class="sb">Hak PIHAK PERTAMA:</p>' + OL([
+    'Menerima pembayaran sesuai Pasal 3.',
+    'Memperoleh akses akun media sosial PIHAK KEDUA yang diperlukan untuk posting dan membaca insight.',
+    'Memperoleh informasi, bahan, dan persetujuan dari PIHAK KEDUA secara tepat waktu.',
+    'Mencantumkan konten hasil kerja sama sebagai portofolio PIHAK PERTAMA, kecuali PIHAK KEDUA menyatakan keberatan secara tertulis.'])) +
+  P(5, 'Hak dan Kewajiban PIHAK KEDUA', '<p class="sb">Kewajiban PIHAK KEDUA:</p>' + OL([
+    'Melakukan pembayaran sesuai Pasal 3.',
+    'Menunjuk 1 (satu) PIC yang berwenang memberi keputusan dan persetujuan konten.',
+    'Menyediakan informasi usaha, produk, promo, serta akses lokasi dan produk untuk keperluan produksi sesuai jadwal.',
+    'Memiliki admin sendiri yang mengelola story harian, postingan di luar content plan, serta membalas DM dan WhatsApp calon pembeli.',
+    'Memberikan masukan atau persetujuan preview konten paling lambat 2 (dua) hari setelah preview dikirim.',
+    'Hadir atau mengutus PIC dalam meeting content plan dan meeting report bulanan.']) + '<p class="sb">Hak PIHAK KEDUA:</p>' + OL([
+    'Menerima 4 (empat) konten per bulan sesuai Pasal 1.',
+    'Menyetujui atau meminta revisi konten sebelum diposting.',
+    'Menerima report bulanan dan rekomendasi strategi, termasuk ide campaign 3 bulanan. Keputusan menjalankan campaign sepenuhnya di tangan PIHAK KEDUA.',
+    'Menerima file akhir seluruh konten yang telah diposting.'])) +
+  P(6, 'Revisi dan Persetujuan Konten', OL([
+    'Setiap konten mendapat kesempatan revisi maksimal ' + B('2 (dua)', 'jumlah revisi') + ' kali, selama tidak mengubah konsep yang telah disetujui di content plan.',
+    'Perubahan konsep setelah produksi berjalan, atau revisi melebihi batas, dapat dikenakan biaya tambahan sesuai kesepakatan.',
+    'Apabila PIHAK KEDUA tidak memberi tanggapan dalam batas waktu pada Pasal 5, konten dianggap disetujui dan dapat diposting.'])) +
+  P(7, 'Hak atas Konten dan Kerahasiaan', OL([
+    'Konten yang telah dibayar lunas dapat digunakan PIHAK KEDUA untuk kepentingan usahanya.',
+    'File mentah (raw footage) dan file kerja desain tetap menjadi milik PIHAK PERTAMA, kecuali disepakati lain.',
+    'PARA PIHAK wajib menjaga kerahasiaan informasi usaha, data penjualan, dan akses akun yang diperoleh selama kerja sama, termasuk setelah kerja sama berakhir.',
+    'Setelah kerja sama berakhir, PIHAK KEDUA disarankan mengganti kata sandi akun yang sebelumnya dibagikan.'])) +
+  P(8, 'Pengakhiran Kerja Sama', OL([
+    'Kerja sama berakhir dengan sendirinya saat jangka waktu pada Pasal 2 selesai dan tidak diperpanjang.',
+    'Salah satu pihak dapat mengakhiri kerja sama lebih awal dengan pemberitahuan tertulis paling lambat 14 (empat belas) hari sebelumnya.',
+    'Biaya bulan yang sedang berjalan tetap dibayarkan, dan PIHAK PERTAMA menyelesaikan konten bulan tersebut.'])) +
+  P(9, 'Keadaan Memaksa', '<p>PARA PIHAK dibebaskan dari tanggung jawab atas keterlambatan atau kegagalan pelaksanaan yang disebabkan keadaan di luar kemampuan, seperti bencana alam, wabah, kerusuhan, atau gangguan platform media sosial. Pihak yang mengalami wajib memberi tahu pihak lainnya paling lambat 3 (tiga) hari setelah kejadian.</p>') +
+  P(10, 'Penyelesaian Perselisihan', '<p>Perselisihan yang timbul diselesaikan secara musyawarah untuk mufakat. Apabila tidak tercapai, PARA PIHAK sepakat menyelesaikannya sesuai hukum yang berlaku di wilayah ' + B('Kota Palu', 'kota') + '.</p>') +
+  P(11, 'Penutup', '<p>Hal-hal yang belum diatur dalam nota kesepahaman ini akan diatur kemudian atas kesepakatan PARA PIHAK dan menjadi bagian yang tidak terpisahkan dari nota kesepahaman ini. Nota kesepahaman ini dibuat rangkap 2 (dua), masing-masing bermaterai cukup dan mempunyai kekuatan hukum yang sama.</p>') +
+  '<div class="sg"><div><b>PIHAK PERTAMA</b><br>' + esc(ag) + '<div class="sp">Materai<br>Rp10.000</div><u>' + B(ownNama, 'Nama') + '</u><br>Owner</div><div><b>PIHAK KEDUA</b><br>' + B(k.nama, 'Nama usaha') + '<div class="sp">Materai<br>Rp10.000</div><u>' + B(k.pic_klien, 'Nama') + '</u><br>' + B('', 'Jabatan') + '</div></div>';
+}
+A.mou = function(el){
+  var k = byId('Klien', el.getAttribute('data-id')); if (!k) return;
+  var w = window.open('', '_blank'); if (!w) return toast('Izinkan pop-up untuk membuka draft MOU.');
+  var key = 'tr_mou_' + k.id, saved = null;
+  try { saved = localStorage.getItem(key); } catch(e) {}
+  var css = '@page{size:A4;margin:18mm 18mm 18mm}*{box-sizing:border-box}body{margin:0;background:#EDE3E0;font-family:Montserrat,sans-serif;color:#2A0008;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#9B001A;color:#F6E6E1;font-size:13px;font-weight:600}.bar b{margin-right:auto}.bar button{border:0;border-radius:99px;padding:9px 16px;font:800 13px Montserrat,sans-serif;cursor:pointer;background:#F6E6E1;color:#9B001A}.bar button.pr{background:#2A0008;color:#F6E6E1}#st{opacity:.85}.doc{width:210mm;margin:20px auto;background:#fff;padding:18mm;min-height:297mm;box-shadow:0 10px 30px rgba(42,0,8,.12);font-size:12px;line-height:1.65;outline:none}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #9B001A;padding-bottom:10px;margin-bottom:16px}.hr{text-align:right;font-size:10px;color:#7A5A60}.hr b{color:#9B001A;font-size:12px}h1{font-size:17px;text-align:center;margin:8px 0 14px;line-height:1.35}h3{font-size:12.5px;text-align:center;margin:18px 0 6px;color:#9B001A;break-after:avoid}p{margin:6px 0;text-align:justify}ol{margin:4px 0;padding-left:22px}li{margin:3px 0;text-align:justify}.sb{font-weight:800;margin-top:8px}.pt{margin:6px 0 2px 0;border-collapse:collapse}.pt td{padding:1px 8px 1px 0;vertical-align:top}.pt td:nth-child(2){width:95px}.bl{background:#FFF1A8;border-radius:3px;padding:0 2px}.sg{display:flex;justify-content:space-between;margin-top:30px;text-align:center;break-inside:avoid}.sg>div{width:45%}.sp{height:28mm;display:flex;align-items:center;justify-content:center;font-size:9px;color:#B89AA0;border:1px dashed #E5CFD3;margin:10px auto;width:28mm;line-height:1.3}@media print{body{background:#fff}.bar{display:none}.doc{width:auto;margin:0;padding:0;box-shadow:none;min-height:0}.bl{background:none}.sp{border-color:transparent;color:transparent}}';
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Draft MOU - ' + esc(k.nama) + '</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"><style>' + css + '</style></head><body><div class="bar"><b>Draft MOU &middot; ' + esc(k.nama) + '<br><span id="st" style="font-weight:600;font-size:11px">Klik teks mana saja untuk mengedit. Kotak kuning = perlu diisi.</span></b><button id="sv">Simpan draft</button><button id="rs">Kembalikan draft awal</button><button id="pr" class="pr">Cetak / Simpan PDF</button></div><div class="doc" id="doc" contenteditable="true" spellcheck="false"></div></body></html>';
+  w.document.open(); w.document.write(html); w.document.close();
+  var doc = w.document.getElementById('doc'), stt = w.document.getElementById('st'), tmr = null;
+  doc.innerHTML = saved || mouHtml(k);
+  if (saved) stt.textContent = 'Draft tersimpan dibuka. Klik teks untuk mengedit.';
+  function simpan(msg){ try { localStorage.setItem(key, doc.innerHTML); stt.textContent = msg || ('Tersimpan otomatis ' + new Date().toTimeString().slice(0,5)); } catch(e) { stt.textContent = 'Gagal menyimpan di perangkat ini. Simpan sebagai PDF.'; } }
+  doc.addEventListener('input', function(){ clearTimeout(tmr); tmr = setTimeout(function(){ simpan(); }, 800); });
+  w.document.getElementById('sv').onclick = function(){ simpan('Draft disimpan di perangkat ini.'); };
+  w.document.getElementById('rs').onclick = function(){
+    var b = this;
+    if (b.getAttribute('data-ok')) { doc.innerHTML = mouHtml(k); try { localStorage.removeItem(key); } catch(e) {} stt.textContent = 'Draft awal dipulihkan dari data klien terbaru.'; b.textContent = 'Kembalikan draft awal'; b.removeAttribute('data-ok'); }
+    else { b.setAttribute('data-ok', '1'); b.textContent = 'Yakin? Klik lagi'; setTimeout(function(){ b.textContent = 'Kembalikan draft awal'; b.removeAttribute('data-ok'); }, 3000); }
+  };
+  w.document.getElementById('pr').onclick = function(){ simpan(); w.print(); };
 };
 A.pdfPlan = function(el){
   var kid = (el && el.getAttribute('data-k')) || S.filt.pk || '';
