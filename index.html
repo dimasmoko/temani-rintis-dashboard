@@ -139,6 +139,8 @@ tr.void td{opacity:.45;text-decoration:line-through}
 /* MODAL */
 #modal{position:fixed;inset:0;background:rgba(42,0,8,.45);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
 #modal.on{display:flex}
+.eyeb{padding:0;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center}.eyeb svg{width:20px;height:20px}
+.mask{letter-spacing:.12em}
 #mbox.nudge{animation:nudge .3s ease}
 @keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .mb{background:var(--paper);border-radius:26px;width:100%;max-width:620px;max-height:92vh;overflow:auto;padding:22px}
@@ -214,6 +216,8 @@ var LS_API = 'tr_dash_api', LS_TOK = 'tr_dash_token';
 
 
 var ICO = {
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.3 6.9C3.9 8.5 2.5 12 2.5 12S6 18.5 12 18.5c1.9 0 3.5-.6 4.9-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>',
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   klien:'<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.5h18"/>',
   produksi:'<rect x="3" y="10" width="18" height="10" rx="2"/><path d="m3.4 10-.6-3.2a1.5 1.5 0 0 1 1.2-1.7l13.6-2.4a1.5 1.5 0 0 1 1.7 1.2l.5 2.6M7.5 5.4 9.6 9M12.5 4.5l2.1 3.7"/>',
@@ -241,7 +245,11 @@ var ICO = {
   print:'<path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'
 };
 function ic(name, size){ return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + '>' + (ICO[name] || '') + '</svg>'; }
-function mv(n){ n = Math.round(num(n)); return '<span class="cur">' + (n < 0 ? '&minus;Rp' : 'Rp') + '</span><span>' + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '</span>'; }
+var HIDE = true;
+function hidNow(){ return HIDE && S && (S.view === 'beranda' || S.view === 'keuangan'); }
+function fmtNum(n){ return Math.abs(Math.round(num(n))).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function eyeBtn(){ return '<button class="btn b-g eyeb" data-a="eye" title="' + (HIDE ? 'Tampilkan angka' : 'Sembunyikan angka') + '">' + ic(HIDE ? 'eyeoff' : 'eye') + '</button>'; }
+function mv(n){ if (hidNow()) return '<span class="cur">Rp</span><span class="mask">\u2022\u2022\u2022\u2022\u2022</span>'; n = Math.round(num(n)); return '<span class="cur">' + (n < 0 ? '&minus;Rp' : 'Rp') + '</span><span>' + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '</span>'; }
 
 /* ============ STATE ============ */
 var S = { me:null, d:{}, set:{}, tahap:[], view:'beranda', sub:null, tab:{}, period:'', today:'', filt:{} };
@@ -262,8 +270,8 @@ var BLN_F = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus',
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function num(v){ if (typeof v === 'number') return v; var n = Number(String(v || '').replace(/[^\d-]/g,'')); return isFinite(n) ? n : 0; }
-function rp(n){ n = Math.round(num(n)); return (n < 0 ? '-Rp' : 'Rp') + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-function rpk(n){ n = num(n); var a = Math.abs(n); var s = a >= 1e9 ? (a/1e9).toFixed(1).replace('.0','') + 'M' : a >= 1e6 ? (a/1e6).toFixed(1).replace('.0','') + 'jt' : a >= 1e3 ? Math.round(a/1e3) + 'rb' : String(a); return (n < 0 ? '-' : '') + s; }
+function rp(n){ if (hidNow()) return 'Rp \u2022\u2022\u2022\u2022\u2022'; n = Math.round(num(n)); return (n < 0 ? '-Rp' : 'Rp') + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function rpk(n){ if (hidNow()) return '\u2022\u2022\u2022'; n = num(n); var a = Math.abs(n); var s = a >= 1e9 ? (a/1e9).toFixed(1).replace('.0','') + 'M' : a >= 1e6 ? (a/1e6).toFixed(1).replace('.0','') + 'jt' : a >= 1e3 ? Math.round(a/1e3) + 'rb' : String(a); return (n < 0 ? '-' : '') + s; }
 function fdate(s){ if (!s) return '-'; var p = String(s).slice(0,10).split('-'); if (p.length < 3) return s; return +p[2] + ' ' + BLN[+p[1]-1] + ' ' + p[0]; }
 function ymOf(s){ return String(s || '').slice(0,7); }
 function ymLabel(ym){ var p = ym.split('-'); return BLN_F[+p[1]-1] + ' ' + p[0]; }
@@ -408,7 +416,7 @@ function lineChart(rows, key, color){
   var W = 600, H = 160, pad = 28, rng = (max - min) || 1;
   var pts = vals.map(function(v, i){ return [pad + i*(W-pad*2)/(vals.length-1), H-28-(H-56)*(v-min)/rng]; });
   var path = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
-  var dots = pts.map(function(p, i){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + color + '"/><text x="' + p[0] + '" y="' + (p[1]-10) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + color + '">' + vals[i].toLocaleString('id-ID') + '</text><text x="' + p[0] + '" y="' + (H-8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#7A5A60">' + BLN[+rows[i].periode.slice(5)-1] + '</text>'; }).join('');
+  var dots = pts.map(function(p, i){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + color + '"/><text x="' + p[0] + '" y="' + (p[1]-10) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + color + '">' + (hidNow() ? '\u2022\u2022\u2022' : vals[i].toLocaleString('id-ID')) + '</text><text x="' + p[0] + '" y="' + (H-8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#7A5A60">' + BLN[+rows[i].periode.slice(5)-1] + '</text>'; }).join('');
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%"><path d="' + path + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' + dots + '</svg>';
 }
 
@@ -417,7 +425,7 @@ var VIEWS = {}, AFTER = {};
 
 VIEWS.beranda = function(){
   var jam = new Date().getHours(), sapa = jam < 11 ? 'Selamat pagi' : jam < 15 ? 'Selamat siang' : jam < 18 ? 'Selamat sore' : 'Selamat malam';
-  var h = head(sapa + ', ' + esc(S.me.nama.split(' ')[0]) + '!', fdate(S.today) + ' &middot; ' + esc(S.set.nama_agensi || 'Temani Rintis'));
+  var h = head(sapa + ', ' + esc(S.me.nama.split(' ')[0]) + '!', fdate(S.today) + ' &middot; ' + esc(S.set.nama_agensi || 'Temani Rintis'), can('keuangan') ? eyeBtn() : '');
   if (can('keuangan')) {
     var f = flow(S.period), sal = saldo(), piu = piutang();
     var gBelum = arr('Gaji').filter(function(g){ return g.periode === ymOf(S.today) && g.status !== 'Dibayar'; });
@@ -577,7 +585,7 @@ VIEWS.tugas = function(){
 /* ---------- KEUANGAN ---------- */
 VIEWS.keuangan = function(){
   var t = curTab('kv', 'kas'), f = flow(S.period), fo = flowOps(S.period);
-  var h = head('Keuangan', 'Saldo kas saat ini <b>' + rp(saldo()) + '</b>', periodPicker() + '<button class="btn b-m" data-a="editKas">+ Transaksi</button>');
+  var h = head('Keuangan', 'Saldo kas saat ini <b>' + rp(saldo()) + '</b>', eyeBtn() + periodPicker() + '<button class="btn b-m" data-a="editKas">+ Transaksi</button>');
   h += '<div class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="l">Masuk</div><div class="v up">' + mv(f.masuk) + '</div><div class="s">' + ymLabel(S.period) + '</div></div><div class="kpi"><div class="l">Keluar</div><div class="v down">' + mv(f.keluar) + '</div><div class="s">' + ymLabel(S.period) + '</div></div><div class="kpi"><div class="l">Laba operasional</div><div class="v ' + (fo.laba >= 0 ? 'up' : 'down') + '">' + mv(fo.laba) + '</div><div class="s">Tanpa modal &amp; prive</div></div><div class="kpi hero"><div class="l">Saldo kas</div><div class="v">' + mv(saldo()) + '</div><div class="s">Akumulasi semua bulan</div></div></div>';
   h += tabs('kv', [['kas','Buku Kas'],['rekap','Rekap Bulanan'],['kat','Per Kategori'],['klien','Untung-Rugi Klien']]);
   if (t === 'kas') {
@@ -640,7 +648,7 @@ function rencanaGaji(){
   var cls = rasio <= pct && runway >= 3 ? 'ok' : rasio <= pct * 1.3 && runway >= 2 ? 'warn' : 'bad';
   var msg = cls === 'ok' ? 'Aman. Total gaji masih di bawah batas sehat dan kas cukup untuk ' + runway.toFixed(1) + ' bulan.' : cls === 'warn' ? 'Waspada. Gaji mulai mendekati batas, atau kas hanya cukup ' + runway.toFixed(1) + ' bulan. Tambah klien dulu sebelum menaikkan gaji.' : 'Belum aman. Dengan revenue sekarang, total gaji ini terlalu berat (' + rasio.toFixed(0) + '% dari revenue). Butuh sekitar ' + needKlien + ' klien aktif untuk menanggungnya.';
   var h = '<div class="grid g4" style="margin-bottom:14px"><div class="kpi"><div class="l">Revenue kontrak aktif</div><div class="v">' + mv(mrr()) + '</div><div class="s">' + klienAktif().length + ' klien</div></div><div class="kpi"><div class="l">Rata-rata uang masuk klien 3 bln</div><div class="v">' + mv(rev3) + '</div><div class="s">Dari buku kas</div></div><div class="kpi"><div class="l">Biaya non-gaji / bln</div><div class="v">' + mv(cost3) + '</div><div class="s">Rata-rata 3 bulan</div></div><div class="kpi hero"><div class="l">Saldo kas</div><div class="v">' + mv(sal) + '</div><div class="s">Cukup &plusmn;' + (runway >= 99 ? '&infin;' : runway.toFixed(1)) + ' bulan</div></div></div>';
-  h += '<div class="grid g2"><div class="card"><h3>Simulasi gaji</h3><div class="f"><label>Batas sehat total gaji: <b>' + pct + '%</b> dari revenue</label><input class="rg" type="range" min="10" max="60" step="5" value="' + pct + '" data-a="pct"></div><div class="fg" style="margin-top:14px">' + tim.map(function(x){ return '<div class="f"><label>' + esc(x.nama) + ' &middot; sekarang ' + rp(x.gaji_bulanan) + '</label><input class="money" data-a="sim" data-id="' + x.id + '" value="' + rp(sim[x.id] != null ? sim[x.id] : x.gaji_bulanan).replace('Rp','') + '"></div>'; }).join('') + '</div></div>';
+  h += '<div class="grid g2"><div class="card"><h3>Simulasi gaji</h3><div class="f"><label>Batas sehat total gaji: <b>' + pct + '%</b> dari revenue</label><input class="rg" type="range" min="10" max="60" step="5" value="' + pct + '" data-a="pct"></div><div class="fg" style="margin-top:14px">' + tim.map(function(x){ return '<div class="f"><label>' + esc(x.nama) + ' &middot; sekarang ' + rp(x.gaji_bulanan) + '</label><input class="money" data-a="sim" data-id="' + x.id + '" value="' + fmtNum(sim[x.id] != null ? sim[x.id] : x.gaji_bulanan) + '"></div>'; }).join('') + '</div></div>';
   h += '<div class="grid"><div class="verdict ' + cls + '">' + msg + '</div><div class="card"><dl class="kv" style="grid-template-columns:1fr auto"><dt>Total gaji simulasi</dt><dd><b>' + rp(simTotal) + '</b></dd><dt>Budget gaji sehat (' + pct + '% &times; ' + rp(base) + ')</dt><dd><b>' + rp(budget) + '</b></dd><dt>Rasio gaji / revenue</dt><dd><b>' + rasio.toFixed(0) + '%</b></dd><dt>Pengeluaran per bulan (gaji + biaya)</dt><dd><b>' + rp(burn) + '</b></dd><dt>Laba setelah gaji</dt><dd><b class="' + (base - burn >= 0 ? 'up' : 'down') + '">' + rp(base - burn) + '</b></dd><dt>Klien aktif dibutuhkan (harga ' + rpk(harga) + ')</dt><dd><b>' + needKlien + ' klien</b></dd></dl></div><div style="font-size:12px;font-weight:700;color:var(--mut);line-height:1.5">Cara baca: naikkan gaji kalau rasio masih di bawah batas sehat dan kas cukup minimal 3 bulan. Simulasi ini tidak mengubah data; ubah gaji asli di tab Anggota.</div></div></div>';
   return h;
 }
@@ -676,7 +684,7 @@ VIEWS.pengaturan = function(){
 /* ============ FORM / MODAL ============ */
 function modal(title, body, foot){ $('mbox').innerHTML = '<h2><span>' + title + '</span><button data-a="close">&times;</button></h2>' + body + '<div class="ft">' + (foot || '') + '</div>'; $('modal').classList.add('on'); bindMoney($('mbox')); }
 function closeModal(){ $('modal').classList.remove('on'); }
-function F(label, name, val, type, extra){ type = type || 'text'; var h = '<div class="f"><label>' + label + '</label>'; if (type === 'textarea') h += '<textarea name="' + name + '">' + esc(val) + '</textarea>'; else if (type === 'select') h += '<select name="' + name + '">' + extra + '</select>'; else if (type === 'money') h += '<input class="money" name="' + name + '" inputmode="numeric" value="' + (num(val) ? rp(val).replace('Rp','') : '') + '" placeholder="0">'; else h += '<input type="' + type + '" name="' + name + '" value="' + esc(val) + '"' + (extra || '') + '>'; return h + '</div>'; }
+function F(label, name, val, type, extra){ type = type || 'text'; var h = '<div class="f"><label>' + label + '</label>'; if (type === 'textarea') h += '<textarea name="' + name + '">' + esc(val) + '</textarea>'; else if (type === 'select') h += '<select name="' + name + '">' + extra + '</select>'; else if (type === 'money') h += '<input class="money" name="' + name + '" inputmode="numeric" value="' + (num(val) ? fmtNum(val) : '') + '" placeholder="0">'; else h += '<input type="' + type + '" name="' + name + '" value="' + esc(val) + '"' + (extra || '') + '>'; return h + '</div>'; }
 function formData(){ var o = {}; $('mbox').querySelectorAll('[name]').forEach(function(el){ if (el.type === 'checkbox') { if (!o[el.name]) o[el.name] = []; if (el.checked) o[el.name].push(el.value); } else o[el.name] = el.classList.contains('money') ? num(el.value) : el.value.trim(); }); return o; }
 function bindMoney(root){ root.querySelectorAll('input.money').forEach(function(el){ el.addEventListener('input', function(){ var n = num(el.value); el.value = n ? n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : ''; }); }); }
 function confirmBox(title, msg, okLabel, cb){ modal(title, '<p style="font-weight:600;line-height:1.55">' + msg + '</p>', '<button class="btn b-g" data-a="close">Batal</button><button class="btn b-m" id="cfOk">' + okLabel + '</button>'); $('cfOk').onclick = function(){ cb(); }; }
@@ -690,6 +698,7 @@ A.kst = function(el){ S.filt.kst = el.getAttribute('data-v'); render(); };
 A.ist = function(el){ S.filt.ist = el.getAttribute('data-v'); render(); };
 A.back = function(){ S.sub = null; render(); };
 A.close = closeModal;
+A.eye = function(){ HIDE = !HIDE; render(); };
 A.logout = function(){ logout(); };
 A.openKlien = function(el){ S.view = 'klien'; S.sub = el.getAttribute('data-id'); S.tab.kd = 'ring'; renderShell(); render(); };
 A.pw = function(){ modal('Ganti password', '<div class="fg">' + F('Password lama', 'old', '', 'password') + F('Password baru (min. 6 karakter)', 'nw', '', 'password') + '</div>', '<button class="btn b-m" id="pwOk">Simpan</button>'); $('pwOk').onclick = function(){ var d = formData(); run('changePassword', { oldPassword: d.old, newPassword: d.nw }, 'Password diganti').then(closeModal); }; };
@@ -748,7 +757,7 @@ A.voidKas = function(el){
   $('vk').onclick = function(){ var d = formData(); if (!d.alasan) return toast('Tulis alasannya.'); run('voidKas', { id: id, alasan: d.alasan }, 'Transaksi dibatalkan').then(function(res){ applyRes('Kas', res); closeModal(); render(); }); };
 };
 
-function invItemsHtml(items){ return items.map(function(it, i){ return '<div class="grid" style="grid-template-columns:1fr 70px 140px 34px;gap:8px;margin-bottom:8px" data-row="' + i + '"><input name="i_desc" value="' + esc(it.desc) + '" placeholder="Deskripsi" style="border:2px solid var(--line);border-radius:10px;padding:9px"><input name="i_qty" type="number" value="' + (it.qty || 1) + '" style="border:2px solid var(--line);border-radius:10px;padding:9px"><input name="i_harga" class="money" value="' + (num(it.harga) ? rp(it.harga).replace('Rp','') : '') + '" placeholder="Harga" style="border:2px solid var(--line);border-radius:10px;padding:9px"><button class="btn b-g b-s" data-a="rmItem" data-v="' + i + '">&times;</button></div>'; }).join(''); }
+function invItemsHtml(items){ return items.map(function(it, i){ return '<div class="grid" style="grid-template-columns:1fr 70px 140px 34px;gap:8px;margin-bottom:8px" data-row="' + i + '"><input name="i_desc" value="' + esc(it.desc) + '" placeholder="Deskripsi" style="border:2px solid var(--line);border-radius:10px;padding:9px"><input name="i_qty" type="number" value="' + (it.qty || 1) + '" style="border:2px solid var(--line);border-radius:10px;padding:9px"><input name="i_harga" class="money" value="' + (num(it.harga) ? fmtNum(it.harga) : '') + '" placeholder="Harga" style="border:2px solid var(--line);border-radius:10px;padding:9px"><button class="btn b-g b-s" data-a="rmItem" data-v="' + i + '">&times;</button></div>'; }).join(''); }
 function readItems(){ var rows = $('mbox').querySelectorAll('[data-row]'), out = []; rows.forEach(function(r){ var d = r.querySelector('[name=i_desc]').value.trim(), q = num(r.querySelector('[name=i_qty]').value) || 1, h = num(r.querySelector('[name=i_harga]').value); if (d || h) out.push({ desc:d, qty:q, harga:h }); }); return out; }
 var INV_EDIT = null;
 A.editInv = function(el, ev, pre){
