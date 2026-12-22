@@ -1,7 +1,7 @@
 /* Service worker Dashboard Temani Rintis.
    Menyimpan tampilan (bukan data) supaya bisa dipasang sebagai aplikasi dan tetap terbuka saat sinyal lemah.
    Data selalu diambil langsung dari Apps Script, tidak pernah disimpan di sini. */
-const CACHE = 'tr-dashboard-v5';
+const CACHE = 'tr-dashboard-v6';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
